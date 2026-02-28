@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tech Industry Analytics Dashboard</title>
+
+    <!-- Simple Styling -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #111827;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            margin: 20px auto;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            padding: 8px 12px;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .graphs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .graph-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚀 Tech Industry Analytics Dashboard</h1>
+</header>
+
+<div class="container">
+
+    <!-- Company Filter -->
+    <div class="filter-box">
+        <form method="POST">
+            <label><strong>Select Company:</strong></label>
+
+            <select name="company">
+                <option value="">-- Select Company --</option>
+                {% for company in companies %}
+                    <option value="{{company}}">{{company}}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Show</button>
+        </form>
+    </div>
+
+    <!-- Graph Section -->
+    {% if graph_html %}
+    <div class="graphs">
+
+        <!-- Employee Trend -->
+        <div class="graph-card full-width">
+            <h2>📈 Employee Trend</h2>
+            {{ graph_html|safe }}
+        </div>
+
+        <!-- Hiring vs Layoffs -->
+        {% if graph2 %}
+        <div class="graph-card">
+            <h2>📊 Hiring vs Layoffs</h2>
+            {{ graph2|safe }}
+        </div>
+        {% endif %}
+
+        <!-- Net Growth -->
+        {% if graph3 %}
+        <div class="graph-card">
+            <h2>📉 Net Growth</h2>
+            {{ graph3|safe }}
+        </div>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
